@@ -59,6 +59,12 @@ $_SESSION['locale'] = _var($display,'locale');
 $_SESSION['buildDate'] = date('Ymd',_var($var,'regBuildTime'));
 require_once "$docroot/webGui/include/Translations.php";
 
+// Avoid blocking other browser tabs by releasing the PHP session lock
+// before the page itself is built.
+if (session_status() === PHP_SESSION_ACTIVE) {
+  session_write_close();
+}
+
 // Dynamic Boot page title based on internal boot pool presence
 $boot_device_title = $bootpool_devices ? _('Boot Pool') : _('Boot Device');
 
